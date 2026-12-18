@@ -1,0 +1,17 @@
+{
+  "id": "decreased-ram-usage",
+  "name": "Decreased Ram Usage",
+  "author": "EndlessSkys",
+  "version": "1.2.2",
+  "description": "Big ships take a fraction of the memory, in single player, in a joined game and on a dedicated server.\n\n**Things changed:**\n- A ship's rooms, air and hull are stored far smaller\n- People walking around in a big ship cost the server much less\n- Meshes of cables that are gone are freed\n- The small texts on parts are drawn in fewer steps\n\nResults from my tests took ram usage from 18gb (or highest it could get) to 32gb all the way down to 2 gb used out of 32 gb. \n\n## Nothing about a ship changes, and nothing is sent or saved differently. Performance generally improves, no known drawbacks. It will work even if the host doesn't have it, but it helps on both client and host.\n\n**- Dedicated Server compatible: HIGHLY recommended, performance on server jumps a lot.**\n\nOnly you need this mod. It works whether or not the others have it.",
+  "thumbnail": "media/thumbnail.jpg",
+  "images": [],
+  "needs": [],
+  "ai": "ai-assisted",
+  "development": "active",
+  "tags": [
+    "optimization",
+    "decrease ram",
+    "performance"
+  ]
+}

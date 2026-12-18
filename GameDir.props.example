@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <GameDir>C:\path\to\StellarDrive Demo</GameDir>
+  </PropertyGroup>
+</Project>

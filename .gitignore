@@ -1,0 +1,19 @@
+# built files
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.zip
+
+# your own game folder
+GameDir.props
+
+# editors and the system
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

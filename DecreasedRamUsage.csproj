@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Decreased Ram Usage for StellarDrive (a MelonLoader mod).
+       Build: dotnet build -c Release -p:GameDir="C:\path\to\StellarDrive Demo"
+       or copy GameDir.props.example to GameDir.props, put your game folder in it, and just run: dotnet build -c Release -->
+  <Import Project="GameDir.props" Condition="Exists('GameDir.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Decreased Ram Usage</AssemblyName>
+    <Version>1.2.2</Version>
+    <LangVersion>12</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>$(NoWarn);0618;0649;0169;0414;0219;0162;0436;0108;0114;8632;1701;1702;MSB3277;MSB3243</NoWarn>
+
+    <!-- The game brings its own .NET libraries, so the mod is compiled against those and nothing else. -->
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <Managed>$(GameDir)\StellarDrive_Data\Managed</Managed>
+    <MelonLoaderDir>$(GameDir)\MelonLoader\net35</MelonLoaderDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <Reference Include="$(Managed)\*.dll" Private="false" />
+    <Reference Include="$(MelonLoaderDir)\MelonLoader.dll" Private="false" />
+    <Reference Include="$(MelonLoaderDir)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="NeedsGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)\Assembly-CSharp.dll')" Text="Set GameDir to your StellarDrive Demo folder: copy GameDir.props.example to GameDir.props and edit it." />
+    <Error Condition="!Exists('$(MelonLoaderDir)\MelonLoader.dll')" Text="MelonLoader is not installed in $(GameDir)." />
+  </Target>
+
+</Project>
